@@ -1,0 +1,112 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+
+<Base
+  title="Getting started with Solumbe Canvas"
+  description="Install Solumbe Canvas, run your first coding task in a Git worktree, and review its diff and project checks."
+>
+  <header>
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="canvas-brand" href="/">
+        <img src="/assets/mark-dark.svg" alt="" />
+        Solumbe Canvas
+      </a>
+      <a class="docs-nav" href="/#walkthrough">
+        Walkthrough
+      </a>
+    </nav>
+  </header>
+  <main id="main" class="manual wrap">
+    <aside>
+      <nav aria-label="On this page">
+        <strong>Getting started</strong>
+        <a href="#install">Install Canvas</a>
+        <a href="#run">Run a task</a>
+        <a href="#review">Review the changes</a>
+      </nav>
+    </aside>
+    <article>
+      <p class="eyebrow">Canvas docs · Desktop 0.2.7 · macOS</p>
+      <h1>
+        Your first task
+        <br />
+        in <em>Canvas.</em>
+      </h1>
+      <p class="intro">
+        Start with a Git repository and one small edit. By the end, you’ll have a diff, a project
+        check result, and a recorded review decision.
+      </p>
+      <section id="install">
+        <h2>Install Canvas</h2>
+        <p>
+          The macOS build is currently in private preview. If you have the preview installer, open{' '}
+          <strong>Solumbe-IDE-0.2.7-Universal.dmg</strong>, drag <strong>Solumbe IDE</strong> into
+          Applications, and launch it. The same installer supports Apple silicon and Intel Macs and
+          includes Node.js.
+        </p>
+        <p>
+          You can explore the <a href="/#walkthrough">recorded walkthrough</a> while public
+          downloads are pending.
+        </p>
+        <p>
+          Choose <strong>File → Open Repository…</strong> and select a local Git checkout whose
+          remote default branch you can fetch. For the example below, pick a project with a README
+          and a working test command. Install and sign in to the coding agent you intend to use,
+          such as Codex, so Canvas can launch it.
+        </p>
+      </section>
+      <section id="run">
+        <h2>Run a task</h2>
+        <ol>
+          <li>
+            Choose <strong>New task</strong>. Give the agent a small, reviewable instruction. For
+            example:
+          </li>
+        </ol>
+        <blockquote>
+          Find the existing test command in this repository and add it to the README under “Running
+          tests”.
+        </blockquote>
+        <ol start="2">
+          <li>
+            Add two acceptance criteria in the composer: “The README includes the project’s existing
+            test command” and “Only the README changes”.
+          </li>
+          <li>
+            Choose <strong>Start with Codex</strong> to prepare context and launch Codex in an
+            isolated worktree. To inspect the files first, choose <strong>Prepare only</strong>,
+            review <strong>Context</strong>, then start an available agent.
+          </li>
+          <li>
+            Follow the run in <strong>Activity</strong>. When the agent finishes, open{' '}
+            <strong>Changes and checks</strong>.
+          </li>
+        </ol>
+      </section>
+      <section id="review">
+        <h2>Review the changes</h2>
+        <ol>
+          <li>
+            Open the README diff in <strong>Changes and checks</strong>. Compare the added command
+            with the project’s test script. Check the changed-file list against your second
+            criterion.
+          </li>
+          <li>
+            Inspect the commands Canvas offers and choose <strong>Run project checks</strong>. They
+            run in the task worktree. If a command fails, read its output, request a correction on
+            the same task, and review the new diff before rerunning checks.
+          </li>
+          <li>
+            When the checks pass for the current changes and the diff meets your criteria, choose{' '}
+            <strong>Accept changes</strong>. Canvas records your local review decision. Publishing a
+            PR and merging it on GitHub are separate steps.
+          </li>
+        </ol>
+        <p>
+          <a href="/#review">See a worked example with a diff and test output</a>
+        </p>
+      </section>
+    </article>
+  </main>
+</Base>

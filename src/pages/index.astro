@@ -1,0 +1,157 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Solumbe Canvas — Review your agent’s work"
+  description="Explore the repository context, code changes, and checks behind an agent task in Solumbe Canvas."
+  bodyClass="landing"
+>
+  <header>
+    <nav class="wrap topnav" aria-label="Main navigation">
+      <a class="canvas-brand" href="/">
+        <img src="/assets/mark-dark.svg" alt="" />
+        Solumbe <b>Canvas</b>
+      </a>
+      <div class="navgroup">
+        <a href="#walkthrough">Walkthrough</a>
+        <a href="#review">Change review</a>
+      </div>
+      <a class="navguide" href="/docs/getting-started/">
+        Docs
+      </a>
+      <a id="canvas-stars" class="stars" hidden href="https://github.com/BASHBOP/solumbe-canvas">
+        <span aria-hidden="true">☆</span> <span id="star-value"></span>
+      </a>
+    </nav>
+  </header>
+  <main id="main">
+    <div class="stage">
+      <canvas class="waves" aria-hidden="true"></canvas>
+      <section class="hero-copy wrap">
+        <h1>
+          See what your
+          <br />
+          agent <em>changed.</em>
+        </h1>
+        <p>
+          Run a coding task in its own Git worktree. Follow the context, inspect the diff, and
+          decide what’s ready to accept.
+        </p>
+        <div class="cta">
+          <a class="primary" href="/docs/getting-started/">
+            Get started
+          </a>
+          <a class="ghost" href="#walkthrough">
+            <span aria-hidden="true">▷</span> See Canvas in action
+          </a>
+        </div>
+      </section>
+      <section class="viewer wrap" id="walkthrough" aria-label="Canvas product walkthrough">
+        <div class="viewer-top">
+          <span class="viewer-name">
+            <img src="/assets/mark-dark.svg" alt="" />
+            Canvas <span>/</span> session-demo
+          </span>
+          <div class="viewer-tools">
+            <div class="toggle" role="group" aria-label="Walkthrough view">
+              <button data-view="task" aria-pressed="false">
+                Task
+              </button>
+              <button data-view="context" aria-pressed="true">
+                Context
+              </button>
+            </div>
+            <button id="play">▷ Play walkthrough</button>
+          </div>
+        </div>
+        <div id="screen">
+          <img
+            id="frame"
+            src="/assets/context.jpg"
+            width="1440"
+            height="810"
+            alt="Canvas source viewer showing writeSessionCookie"
+          />
+        </div>
+        <div class="evidence" aria-live="polite">
+          <span id="location">src/auth/session.js · line 11</span>
+          <strong id="excerpt">
+            {'response.setHeader("set-cookie", `sid=${sid}; HttpOnly; SameSite=Lax`);'}
+          </strong>
+        </div>
+      </section>
+    </div>
+    <section class="review" id="review">
+      <div class="wrap">
+        <p class="eyebrow">Change review</p>
+        <h2>
+          From a diff to
+          <br />
+          <em>a decision.</em>
+        </h2>
+        <div class="review-grid">
+          <div>
+            <p class="lede">
+              In this fixture, an invoice with no line items should total zero. A default argument
+              fixes the empty call, and a regression test checks it.
+            </p>
+            <ol>
+              <li>
+                <span>Agent edit</span>
+                <b>Finished</b>
+              </li>
+              <li>
+                <span>Project check</span>
+                <b class="pass">Passed</b>
+              </li>
+              <li>
+                <span>Human acceptance</span>
+                <b class="pending">Pending</b>
+              </li>
+            </ol>
+          </div>
+          <div class="codebox">
+            <div class="file">
+              <span>Changes</span> src/billing/invoice.js
+            </div>
+            <pre><code><span class="minus">- export function totalInvoice(lines) {'{'}</span>
+<span class="plus">+ export function totalInvoice(lines = []) {'{'}</span></code></pre>
+            <div class="terminal">
+              <code>$ npm run test</code>
+              <p>✓ an invoice without lines totals zero</p>
+            </div>
+            <a href="/assets/review.txt">Read full diff and test output</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="paper" id="docs">
+      <div class="wrap">
+        <p class="eyebrow">Getting started</p>
+        <h2>
+          Your first task <em>in Canvas.</em>
+        </h2>
+        <div class="guides">
+          <a href="/docs/getting-started/#install">
+            <h3>Install Canvas</h3>
+            <p>Choose an installer and open your repository.</p>
+          </a>
+          <a href="/docs/getting-started/#run">
+            <h3>Run a task</h3>
+            <p>Set acceptance criteria and start your coding agent.</p>
+          </a>
+          <a href="/docs/getting-started/#review">
+            <h3>Review the changes</h3>
+            <p>Inspect the diff, run the checks, and decide what to accept.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<script>
+  import { initLanding } from '../scripts/landing';
+  initLanding();
+</script>
