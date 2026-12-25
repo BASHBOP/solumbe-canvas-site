@@ -21,8 +21,8 @@
     "quality": "npm run lint && npm run format:check && npm run typecheck && npm test && npm run build && npm run smoke"
   },
   "dependencies": {
-    "@astrojs/node": "^11.2.1",
-    "astro": "^7.5.2"
+    "@astrojs/node": "^11.2.2",
+    "astro": "^7.5.3"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
